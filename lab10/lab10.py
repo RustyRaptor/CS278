@@ -1,24 +1,23 @@
 in_data = input("Please enter 4-digit code: ")
-data_list = [char for char in in_data]
-d2 = data_list
-first_digit = 0
-second_digit = 0
 while True:
-    first_digit = 0
-    second_digit = 0
-    in_guess = input("Please enter a guess or 0 to stop")
-    guess_list = [char for char in in_guess]
-    g2 = guess_list
-    if in_guess[0] == "0":
-        break
-    for i, idx in enumerate(guess_list):
-        print("index is", i, "idx is ", idx)
-        if guess_list[i] == data_list[i]:
-            g2[i] = ""
-            d2[i] = ""
-    list(filter(lambda a: a != "", g2))
-    list(filter(lambda a: a != "", d2))
-
-    for i, idx in enumerate
-
-    print("Response: ", first_digit, second_digit)
+	data_list = [char for char in in_data]
+	first_digit = 0
+	second_digit = 0
+	in_guess = input("Please enter a guess or 0 to stop")
+	if in_guess == "0":
+		break
+	guess_list = [char for char in in_guess]
+	score1 = 0
+	for key, val in enumerate(guess_list):
+		if guess_list[key] == data_list[key]:
+			guess_list[key] = 0
+			data_list[key] = 0
+			score1+=10
+	
+	for key, val in enumerate(guess_list):
+		for idx, i in enumerate(data_list):
+			if i == guess_list[key] and guess_list[key] != 0 and i != 0:
+				score1+=1
+				guess_list[key] = 0
+				data_list[idx] = 0
+	print("Score: ", score1)
